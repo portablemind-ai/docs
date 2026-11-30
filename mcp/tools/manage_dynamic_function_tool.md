@@ -49,7 +49,10 @@ browser, and with no real I/O every helper is SYNCHRONOUS.
     emailBody, fromEmail), addConversationMember(conversationId, partyId, admin);
     listFiles({directory_path, type, limit, offset}) pages at 20 by default and
     returns {data, total_count} — loop on offset; updateFile(fileId, {...}).
-    readFile returns full_text for a document with extracted text, content otherwise.
+    readFile returns full_text for a document with extracted text, content otherwise;
+    readFile(fileId, {raw: true}) returns a text file's body verbatim (HTML with tags)
+    as content (non-text files: success false). updateFile content is visible to a
+    readFile later in the same run, and the old body is kept as a version.
   * RESULT SIZE: the caller sees your return value through a tool result capped at
     15,000 characters; anything larger is delivered paged (result_truncated: true).
     Return compact keys, cap lists, or a summary plus a createFile() for bulk.
