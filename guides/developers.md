@@ -23,7 +23,7 @@ Two complete open-source applications built on Portablemind are published as pub
 | [pm-ticket-portal](https://gitlab.com/russonrails/pm-ticket-portal) | White-label customer support portal: clients register with an access key, submit tickets, and chat with an AI support agent that responds autonomously — with human staff able to step in at any time. |
 | [pm-payer-portal](https://gitlab.com/russonrails/pm-payer-portal) | White-label healthcare payer portal: prior-authorization workflows driven by UM intake agents, with turnaround-time tracking and clinician-controlled denials. |
 
-For an app that opens **inside** Portablemind, start smaller: the [Hello App](https://github.com/portablemind-ai/portablemind-hello-app) is the smallest embedded app — one static page and a manifest, talking to Portablemind over the bridge, with no server and no secret. See [Building an embedded app](#building-an-embedded-app).
+For an app that opens **inside** Portablemind, start smaller: the [Hello App](https://github.com/portablemind-ai/portablemind-hello-app) is the smallest embedded app — one static page and a manifest, talking to Portablemind over the bridge, with no server and no secret. See [Building an embedded app](#building-an-embedded-app). For an app with no server at all — tools and views that Portablemind runs, drawn as cards in Claude and other AI apps — start from the [Desk demo](https://github.com/portablemind-ai/portablemind-desk-demo-app) and see [Building an app of cards](#building-an-app-of-cards).
 
 These are the same kind of apps showcased on the [Apps](/apps) page — working examples of what you can build on the platform. In fact, `pm-ticket-portal` is the code behind our own live support site at [support.portablemind.ai](https://support.portablemind.ai), so you can see exactly what the template produces in production.
 
@@ -178,6 +178,87 @@ Portablemind never hands your app the user's own sign-in. The flow is:
 An app token is deliberately narrower than a person's session: it is refused by the security-administration endpoints (roles, users, API keys), sharing, invitations and membership changes, MCP, and anything that issues tokens or keys; and it cannot switch workspaces. Disabling or uninstalling the app, or rotating its secret, stops every token it holds.
 
 The secret is used only as the `client_secret` at `POST /oauth/token`; it never signs or verifies a session token. Keep it on the server only, and allow-list the API paths your UI actually uses rather than proxying everything. Portablemind's own AI Office is built exactly this way: it is our app, not a public template. The public starting point is the [Hello App](https://github.com/portablemind-ai/portablemind-hello-app); the API guide carries the endpoint-level detail.
+
+## Building an app of cards
+
+An **app of cards** is a manifest and nothing else: no server, nothing to host, no secret to keep. It ships **tools** (JavaScript that Portablemind runs as the person using the app) and **views** (HTML that draws what a tool returns). The views are drawn as cards in an AI app that supports MCP Apps, such as Claude, and open inside Portablemind too (what the workspace sees is described in [Apps](apps.md#apps-of-cards)).
+
+### 1. The manifest
+
+```json
+{
+  "format": "app_manifest/1.2",
+  "app": { "iid": "desk", "name": "The Desk", "version": "0.1.0",
+           "icon": { "set": "mui", "name": "Assignment" } },
+  "views": [ { "id": "desk.card", "title": "Desk card", "html": "<!doctype html>..." } ],
+  "tools": [
+    { "name": "desk_overview",
+      "description": "Everything on the person's desk and what each item needs. Draws a card.",
+      "input_schema": { "type": "object", "properties": {} },
+      "code": "return { summary: '...', items: [] };",
+      "view": "desk.card",
+      "read_only": true }
+  ],
+  "commands": [
+    { "id": "desk.open", "label": "Open the desk", "action": { "type": "view", "tool": "desk_overview" } }
+  ],
+  "nav": [
+    { "id": "desk.switcher", "target": "pm.app_switcher.apps", "label": "The Desk", "command": "desk.open" }
+  ]
+}
+```
+
+There is no `origins` and no `embedded` section. Unknown fields are refused, so a typo fails the review with the path to it.
+
+| Field | Rule |
+| --- | --- |
+| `tools[].name` | `<iid>_<name>`: lower-case letters, digits and underscores, at most 64 characters, not ending in `_tool`. At most 20 tools |
+| `tools[].code` | A JavaScript function body, at most 50 kB. `params` holds the arguments. It runs as the calling person, with their permissions, for at most 20 seconds |
+| `tools[].input_schema` | A JSON Schema object, at most 20 kB |
+| `tools[].view` | The id of a view in this manifest; omit it for a tool that draws nothing |
+| `tools[].read_only` | `true` when running the tool changes nothing. Required for a tool that can run without a click (below). Portablemind enforces it for workspace data: a write from a read-only tool fails |
+| `tools[].visibility` | `["model", "app"]` by default. `["app"]`: only a card's button may call it, the model never sees it. `["model"]`: a button cannot call it |
+| `tools[].when` | Optional `roles_any` / `capabilities_any`, as on a nav entry: hides the tool, and refuses the call, for people it does not admit |
+| `views[].id` / `html` | `<iid>.<name>`; one self-contained HTML document of at most 200 kB. At most 10 views |
+| `commands[].action` | `{ "type": "view", "tool": "<tool>" }` opens that tool's view inside Portablemind. The tool must draw a view, take no required input and be `read_only` |
+
+### 2. Tools
+
+Return an object. Its `summary` string is what the model reads; the whole object is handed to your view as its data. The key `portablemind` is reserved.
+
+```js
+var topic = String(params.topic || '').toLowerCase();
+return {
+  summary: 'Board pre-read: needs you to approve the agenda by Thursday.',
+  title: 'Board pre-read',
+  needs_you: 'approve the agenda by Thu, Dec 10'
+};
+```
+
+Two things run a tool with no click inside your view: opening the app from Portablemind's menus (the view command's tool, with no arguments), and following an **Open in Portablemind** link (the tool that drew the card, with the same arguments). Only `read_only` tools can be used for either, and a read-only tool runs in a read-only database transaction. Give writes a tool of their own, called from a button.
+
+### 3. Views
+
+A view has **no network**: no `fetch`, no outside scripts, images, fonts or stylesheets, no navigation. Inline `<style>` and `<script>` are fine; images are `data:` URIs. It talks to its host — the AI app, or Portablemind's page — with the MCP Apps messages, JSON-RPC 2.0 over `window.parent.postMessage`:
+
+| Direction | Message | What |
+| --- | --- | --- |
+| view → host | `ui/initialize` (request), then `ui/notifications/initialized` | The handshake. The answer carries `hostContext.theme` (`light` or `dark`) |
+| host → view | `ui/notifications/tool-result` | `params.structuredContent` is your tool's returned object: draw it |
+| view → host | `tools/call` `{ name, arguments }` | Calls one of **your own** tools as the person, with no model step |
+| view → host | `ui/open-link` `{ url }` | Asks the host to open a link. It may refuse, or ask the person first |
+| view → host | `ui/notifications/size-changed` `{ width, height }` | How tall you are; send it from a `ResizeObserver` |
+| view → host | `ui/message` | Asks the AI app to say something in the conversation. Refused inside Portablemind |
+
+When a read-only tool that draws a view is called from an AI app, Portablemind adds `portablemind.open_url` to the view's data: a signed link that opens the same view in Portablemind for that person, for a day. Show a button when it is present and send it with `ui/open-link`; if the host refuses, show the address to copy. Never build that address yourself.
+
+Write data into the page with `textContent`, never `innerHTML`, and handle a refused request. Remember that whatever your tools return, your view can read — return what the card needs and no more.
+
+### 4. Install and connect
+
+A workspace administrator installs the manifest in Administration → Apps → Custom apps; the review lists every tool and view with its size and SHA-256, and a manifest changed after the review is refused. People then connect their AI app to `https://www.dsiloed.com/api/v1/mcp/apps/<iid>`, an address that carries your app's tools only and whose sign-in works nowhere else. A view's address includes a fingerprint of its HTML, but AI apps keep the card they first drew: after an update, ask people to disconnect and reconnect the connector.
+
+The complete version of this example is the [Desk demo](https://github.com/portablemind-ai/portablemind-desk-demo-app): three tools, one view with buttons and the open link, and a script that packs separate source files into the manifest.
 
 ## Interactive API reference
 

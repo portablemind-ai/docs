@@ -39,7 +39,7 @@
 
 ## Automation & Advanced
 
-- [Apps](apps.md): Add apps to your workspace from the catalog or build your own: they open inside Portablemind and act as you, within limits you control.
+- [Apps](apps.md): Add apps to your workspace from the catalog or build your own: they open inside Portablemind and act as you, within limits you control. Apps of cards also show up in Claude and other AI apps.
 - [Skills](skills.md): Reusable instruction bundles that extend what your agents can do.
 - [Custom Data: Levels & Tiers](custom-data-tiers.md): Define your own object types and fields, or connect data that lives in your own systems.
 - [Dynamic Functions](dynamic-functions.md): Your own serverless JavaScript, running inside your workspace.

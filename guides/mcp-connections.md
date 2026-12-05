@@ -57,6 +57,16 @@ https://www.dsiloed.com/api/v1/mcp/<their identifier>?categories=data,conversati
 
 If you name a workspace you haven't been admitted to (or one that doesn't exist), the connection is **refused** with *"Workspace switch refused: …"* rather than quietly working in your own workspace. If the URL names one workspace and a header or `?workspace_tenant_id=` names a different one, it is refused as *"Conflicting workspace"*. Naming your own workspace is the same as leaving it out. A connection made with an API key can't switch workspaces.
 
+### Connecting to one app only
+
+An installed [app of cards](apps.md#apps-of-cards) has an address of its own:
+
+```
+https://www.dsiloed.com/api/v1/mcp/apps/<the app's identifier>
+```
+
+A connector on that address gets that app's tools and cards and nothing else — the `categories` filter does not apply — and the sign-in it receives works on that address only. It acts in your own workspace; guests and API keys are refused. Add it as a separate connector next to your main one.
+
 ## Option 1 — OAuth (recommended)
 
 If your client supports OAuth for MCP servers (ChatGPT connectors, claude.ai custom connectors, Claude Code, and most modern clients do), you don't need to copy any token at all:
