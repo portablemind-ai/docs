@@ -76,6 +76,27 @@ model on every turn. Narrow it on the URL:
 The **Profile → MCP** dialog in the app builds these URLs. A typical "work my tasks and
 files" client wants `data,conversation,memory,utility`.
 
+## One installed app only
+
+A workspace can install apps that ship their own tools and cards (MCP Apps). Each has an
+endpoint of its own:
+
+```
+https://www.dsiloed.com/api/v1/mcp/apps/<app identifier>
+```
+
+- It serves **that app's tools and views and nothing else**: none of the tools in this
+  reference, no other resources. `?categories=` and `?tools=` do not apply.
+- It is its own OAuth resource. A token obtained for it authenticates there only, and a
+  token for the main endpoint is refused on it. Discovery:
+  `/.well-known/oauth-protected-resource/api/v1/mcp/apps/<app identifier>`.
+- A tool that draws a card names its view in `_meta.ui.resourceUri` (`ui://…`,
+  `text/html;profile=mcp-app`); the view's data is the call's `structuredContent`.
+- It acts in the user's own workspace. API keys and guest users are refused; an app that
+  is not installed or is switched off answers a JSON-RPC error naming the reason.
+
+To reach the workspace's own tools, use the main endpoint above.
+
 ## What comes back
 
 Tool results are MCP text content blocks, not a JSON envelope:
