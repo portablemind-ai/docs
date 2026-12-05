@@ -217,7 +217,7 @@ There is no `origins` and no `embedded` section. Unknown fields are refused, so 
 | `tools[].input_schema` | A JSON Schema object, at most 20 kB |
 | `tools[].view` | The id of a view in this manifest; omit it for a tool that draws nothing |
 | `tools[].read_only` | `true` when running the tool changes nothing. Required for a tool that can run without a click (below). Portablemind enforces it for workspace data: a write from a read-only tool fails |
-| `tools[].visibility` | `["model", "app"]` by default. `["app"]`: only a card's button may call it, the model never sees it. `["model"]`: a button cannot call it |
+| `tools[].visibility` | Who may call the tool. Left out: `["model", "app"]` for a `read_only` tool, `["model"]` for any other, so a card cannot run a tool that changes data unless you say so. `["app"]`: only a card's button may call it, the model never sees it. `["model"]`: a button cannot call it. A tool that changes data and lists `"app"` is shown as such in the install review, and inside Portablemind the person is asked before each call |
 | `tools[].when` | Optional `roles_any` / `capabilities_any`, as on a nav entry: hides the tool, and refuses the call, for people it does not admit |
 | `views[].id` / `html` | `<iid>.<name>`; one self-contained HTML document of at most 200 kB. At most 10 views |
 | `commands[].action` | `{ "type": "view", "tool": "<tool>" }` opens that tool's view inside Portablemind. The tool must draw a view, take no required input and be `read_only` |
@@ -235,7 +235,7 @@ return {
 };
 ```
 
-Two things run a tool with no click inside your view: opening the app from Portablemind's menus (the view command's tool, with no arguments), and following an **Open in Portablemind** link (the tool that drew the card, with the same arguments). Only `read_only` tools can be used for either, and a read-only tool runs in a read-only database transaction. Give writes a tool of their own, called from a button.
+Two things run a tool with no click inside your view: opening the app from Portablemind's menus (the view command's tool, with no arguments), and following an **Open in Portablemind** link (the tool that drew the card, with the same arguments). Only `read_only` tools can be used for either, and a read-only tool runs in a read-only database transaction. Give writes a tool of their own, called from a button, and list `"app"` in that tool's `visibility`: Portablemind asks the person before each call, and your view gets the error `The person said no.` when they decline.
 
 ### 3. Views
 
