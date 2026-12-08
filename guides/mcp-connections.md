@@ -84,6 +84,8 @@ In ChatGPT: **Settings → Connectors → Advanced → Developer mode**, then **
 
 In claude.ai: **Settings → Connectors → Add custom connector**, paste the MCP URL, and complete the OAuth window when it opens.
 
+In Claude Desktop, you can keep Portablemind open beside the chat in its browser pane: see [Claude Companion Mode](companion-mode.md).
+
 ### Claude Code
 
 ```bash

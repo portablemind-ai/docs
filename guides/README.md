@@ -51,3 +51,4 @@
 
 - [Developer Resources](developers.md): REST API, MCP tools, and building your own apps on the platform.
 - [Connecting AI Apps (MCP)](mcp-connections.md): Use your workspace from ChatGPT, Claude, and other MCP clients — OAuth or personal tokens.
+- [Claude Companion Mode](companion-mode.md): A compact Portablemind that runs beside Claude, so you can see and act on what Claude does in your workspace.
