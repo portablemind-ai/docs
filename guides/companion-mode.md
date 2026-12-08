@@ -1,6 +1,22 @@
 # Claude Companion Mode
 
-Companion Mode is a compact layout of Portablemind made to sit next to Claude, in a narrow browser pane such as the one built into Claude Desktop. Claude is your assistant in the chat; Portablemind shows the live workspace beside it.
+Companion Mode is a compact layout of Portablemind made to sit next to Claude, in a narrow browser window or pane beside Claude Desktop. Claude is your assistant in the chat; Portablemind shows the live workspace beside it.
+
+## Turn it on
+
+Pick whichever is closest to hand:
+
+- **From the desktop app:** open your user menu (your name, top right) and choose **Companion mode**. One click, and the page switches to the compact layout.
+- **From a link, a bookmark or Claude's browser pane:** add `?companion=1` (or `?surface=claude`) to any Portablemind address, for example `https://app.portablemind.ai/app?companion=1`.
+- **From the compact layout** (a phone or a narrow window): choose **More → Companion mode**.
+
+![The desktop user menu, open, with Companion mode highlighted between Edit Profile and Sign Out](/docs/images/companion-mode/desktop-user-menu@2x.webp "On desktop: your name (top right) → Companion mode")
+
+Opening `/app?companion=1` takes you straight to your tasks.
+
+### It stays on for your session
+
+Companion Mode is remembered for the browser tab you turned it on in. Moving around the app, opening links Claude gives you, and signing in (including with Google) all keep you in Companion Mode, and after sign-in you land on the record the link pointed to. A new tab starts in the normal layout.
 
 ## What it's for
 
@@ -12,23 +28,19 @@ Once Claude is [connected to your workspace over MCP](mcp-connections.md), it ca
 
 The pane leaves out what you don't need there. The built-in AI Assistant and the command palette are hidden, because Claude is already your assistant, and the desktop sidebars give way to a row of tabs that fits a narrow window.
 
-## Turn it on
+## Using Companion Mode in Claude Desktop
 
-Open any Portablemind address with `?companion=1` (or `?surface=claude`) added to it:
+Companion Mode is a regular Portablemind browser tab, laid out to fit a narrow window. It isn't a plugin inside Claude: Claude works in your workspace over MCP, and the pane shows you the same workspace beside it.
 
-```
-https://app.portablemind.ai/app?companion=1
-```
-
-On the compact layout, you can also choose **More → Companion mode**.
-
-Opening `/app?companion=1` takes you straight to your tasks.
-
-### It stays on for your session
-
-Companion Mode is remembered for the browser tab you turned it on in. Moving around the app, opening links Claude gives you, and signing in (including with Google) all keep you in Companion Mode, and after sign-in you land on the record the link pointed to. A new tab starts in the normal layout.
+1. **Connect Portablemind to Claude (once).** Follow [Connecting AI Apps (MCP)](mcp-connections.md). If you connected a while ago, disconnect the Portablemind connector in Claude and connect it again: that refreshes Claude's instructions, so it includes clickable Portablemind links in its answers.
+2. **Open the pane next to Claude.** Open `https://app.portablemind.ai/app?companion=1` in a narrow browser window snapped beside Claude Desktop, or in Claude's browser pane if yours has one. Or click a Portablemind link Claude gives you, then turn on Companion mode from your user menu. Because the mode sticks to that tab, every link you open from Claude afterwards stays in the compact view.
+3. **Work both ways.**
+   - **Claude → Portablemind.** Ask Claude to look up, create or update tasks, projects, files, memories or orchestrations. Claude answers with a direct link; click it to open that record in the pane and check it.
+   - **Portablemind → Claude.** On a record in the pane, click **Copy for Claude** and paste the `[Title (#ID)](link)` it copies into Claude's chat, with what you want, for example "Break this task into subtasks" or "Review this file".
 
 ## Getting around
+
+![Companion Mode in a 520-pixel-wide pane: the task list with the Plan/Track tab selected in the bottom tab bar, and the exit button in the header](/docs/images/companion-mode/compact-tasks@2x.webp "The compact layout: your tasks, the bottom tabs, and the exit button (top right)")
 
 The tabs at the bottom of the pane are:
 
@@ -66,6 +78,8 @@ To point Claude at something you're looking at, use the **Copy for Claude** butt
 - project rows
 - file previews
 - orchestration run headers
+
+![A task window in Companion Mode with the Copy for Claude sparkle button highlighted next to the copy-link button](/docs/images/companion-mode/copy-for-claude@2x.webp "Copy for Claude, at the top of a task window")
 
 It copies a short link with the record's title and number, for example:
 
