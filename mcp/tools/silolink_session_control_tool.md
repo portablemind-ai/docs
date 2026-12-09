@@ -28,9 +28,11 @@ Actions:
                when Claude is stuck on an irrelevant prompt.
 - `nudge`    — wake an idle session by enqueuing a system message.
 
-A STOPPED session (no pane) is not controlled here: post a message in its
-conversation (conversation_chat_tool) and the daemon relaunches it in that
-same conversation. Do not launch a new session to "restart" one.
+A STOPPED session (no pane — completed, stopped or crashed) is not
+controlled here: restart it with launch_silolink_session_tool using its
+SAME session_name, which relaunches it in that same conversation. Posting
+into its conversation yourself does NOT restart it (the daemon ignores its
+own agent identity's messages); only another participant's post does.
 
 `conversation_id` is required for stop / interrupt / nudge — these
 target a specific session. For `peek`, omitting both

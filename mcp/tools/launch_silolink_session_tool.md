@@ -24,11 +24,15 @@ You can run the session on any of three coding-agent CLIs via `coding_agent`:
 (OpenAI Codex CLI). Pick whichever fits the task; omit to use the daemon's
 default (normally claude).
 
-RESTARTING A STOPPED SESSION: do NOT call this tool. A session whose pane
-ended (peek shows 0 sessions) comes back in its SAME conversation when you
-post a message there (conversation_chat_tool) — the daemon auto-launches it
-with the conversation's history restored. This tool always creates a NEW
-conversation, which strands the old one's history. Use it only for new work.
+RESTARTING A STOPPED SESSION (peek shows 0 sessions — completed, stopped or
+crashed): call THIS tool again with the session's SAME session_name. A
+name you already own reuses that conversation (its history stays with it)
+and starts a fresh session there; a still-live session in it gets the task
+delivered instead. Do NOT post into the dead session's conversation and
+wait — the daemon never auto-launches on a message from its own agent
+identity (the respawn-loop guard), so an agent's post there restarts
+nothing. Only a post by someone else (e.g. a human) auto-relaunches it.
+A NEW session_name creates a new conversation — use that for new work.
 
 Use this when you need to:
 - Review a codebase to understand its architecture
