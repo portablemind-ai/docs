@@ -25,7 +25,7 @@ Filter: `https://www.dsiloed.com/api/v1/mcp?categories=agents`
 | [`list_available_agents_tool`](tools/list_available_agents_tool.md) | List available agents and what they can do, it will return a JSON array of Objects containing the name: (name of the agent to be used when calling it) and de... |
 | [`execute_agent_tool`](tools/execute_agent_tool.md) | Execute an agent passing in agent_name the name of the agent to executed which was returned from the list_available_agents_tool and a prompt to be sent to th... |
 | [`check_agent_status_tool`](tools/check_agent_status_tool.md) | Check the status of an agent run by passing its LlmAgentRun ID as `run_id` (the "runner id" returned by execute_agent_tool). |
-| [`complete_agent_run_tool`](tools/complete_agent_run_tool.md) | Complete an LLM agent run that was waiting for user feedback. |
+| [`complete_agent_run_tool`](tools/complete_agent_run_tool.md) | Mark your current agent run complete, with a success or failure status. |
 | [`create_agent_tool`](tools/create_agent_tool.md) | Create an LLM agent from JSON config with prompts, tools, resources, and roles. |
 | [`get_tool_configuration_tool`](tools/get_tool_configuration_tool.md) | Get configuration requirements for a specific tool. |
 | [`list_available_agent_tools_tool`](tools/list_available_agent_tools_tool.md) | AGENT CREATION ONLY: Lists available tools for building NEW agents. |

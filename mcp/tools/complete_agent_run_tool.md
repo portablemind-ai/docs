@@ -2,7 +2,7 @@
 
 # complete_agent_run_tool
 
-> Complete an LLM agent run that was waiting for user feedback.
+> Mark your current agent run complete, with a success or failure status.
 
 | | |
 |---|---|
@@ -14,7 +14,7 @@
 
 This is the description the server sends to the model, verbatim.
 
-Complete an LLM agent run that was waiting for user feedback. Updates the agent run with completion status and timestamp.
+Mark your current agent run complete, with a success or failure status. Call it as your LAST action, after you have written your complete final answer as text — that answer becomes the run's output.
 
 ## Parameters
 
