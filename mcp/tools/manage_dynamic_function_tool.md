@@ -51,7 +51,9 @@ browser, and with no real I/O every helper is SYNCHRONOUS.
     returns {data, total_count} — loop on offset; updateFile(fileId, {...}).
     readFile returns full_text for a document with extracted text, content otherwise;
     readFile(fileId, {raw: true}) returns a text file's body verbatim (HTML with tags)
-    as content (non-text files: success false). updateFile content is visible to a
+    as content (non-text files: success false); readFile(fileId, {review: true}) returns
+    a .docx's full_text plus comments and tracked_changes (other files: success false).
+    updateFile content is visible to a
     readFile later in the same run, and the old body is kept as a version.
   * RESULT SIZE: the caller sees your return value through a tool result capped at
     15,000 characters; anything larger is delivered paged (result_truncated: true).
