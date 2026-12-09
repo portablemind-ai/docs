@@ -91,6 +91,7 @@ Delete: {action: "delete", name: "hello"}
 | `shared_configuration_id` | string \| integer | no | ID or internal_identifier of a Configuration record to share across functions (set to null to remove) |
 | `callback_model` | string | no | Model to trigger callback on. Valid values: Party, Individual, Organization, Project, Task, TimeEntry, Timesheet, BizTxnEvent, BizTxnAccount, User, Tenant, TenantSignup. |
 | `callback_event` | string | no | Event to trigger callback on: create, update, destroy, or all. |
+| `elevated_trigger_types` | array of string | no | Workspace admins only. Triggers on which this function runs as its run_as user (its service identity) for a caller holding an execute grant NAMING it ({"where": {"id": <function id>}}). Requires run_as_user_id. [] turns elevation off. Turning it on lists who already holds such a grant (pre_existing_elevation_grantees). |
 | `callback_async` | boolean | no | Run this callback in the BACKGROUND (default false = inline, blocking the request that triggered it). Set true for slow work — opening conversations, invoking an agent, calling out to a third party — so the triggering request is not held open. Per FUNCTION, not per model. |
 | `run_as_user_id` | string \| integer | no | User ID to execute as for scheduled/callback functions. REQUIRED for scheduled or callback functions. Use "current_user" to automatically use the user making the request. |
 
@@ -158,6 +159,18 @@ The JSON Schema served for `inputSchema`, verbatim.
     "callback_event": {
       "type": "string",
       "description": "Event to trigger callback on: create, update, destroy, or all"
+    },
+    "elevated_trigger_types": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "mcp_tool",
+          "app_tool",
+          "llm_tool"
+        ]
+      },
+      "description": "Workspace admins only. Triggers on which this function runs as its run_as user (its service identity) for a caller holding an execute grant NAMING it ({\"where\": {\"id\": <function id>}}). Requires run_as_user_id. [] turns elevation off. Turning it on lists who already holds such a grant (pre_existing_elevation_grantees)."
     },
     "callback_async": {
       "type": "boolean",

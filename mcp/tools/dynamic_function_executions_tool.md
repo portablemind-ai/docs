@@ -49,7 +49,7 @@ Next page: {execution_id: 456, result_offset: 12000}
 | `function_id` | integer | no | Filter by function ID. |
 | `function_name` | string | no | Filter by function name. |
 | `execution_id` | integer | no | Get specific execution by ID. |
-| `trigger_type` | string | no | Filter by trigger type: manual, schedule, api, webhook, mcp_tool, nested_call, callback. |
+| `trigger_type` | string | no | Filter by trigger type: manual, schedule, api, webhook, mcp_tool, app_tool, llm_tool, nested_call, callback. |
 | `success_only` | boolean | no | Only show successful executions. |
 | `failed_only` | boolean | no | Only show failed executions. |
 | `limit` | integer | no | Number of records (default: 20, max: 100) |
@@ -77,7 +77,7 @@ The JSON Schema served for `inputSchema`, verbatim.
     },
     "trigger_type": {
       "type": "string",
-      "description": "Filter by trigger type: manual, schedule, api, webhook, mcp_tool, nested_call, callback"
+      "description": "Filter by trigger type: manual, schedule, api, webhook, mcp_tool, app_tool, llm_tool, nested_call, callback"
     },
     "success_only": {
       "type": "boolean",
