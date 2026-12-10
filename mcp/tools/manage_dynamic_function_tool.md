@@ -52,7 +52,8 @@ browser, and with no real I/O every helper is SYNCHRONOUS.
     readFile returns full_text for a document with extracted text, content otherwise;
     readFile(fileId, {raw: true}) returns a text file's body verbatim (HTML with tags)
     as content (non-text files: success false); readFile(fileId, {review: true}) returns
-    a .docx's full_text plus comments and tracked_changes (other files: success false).
+    a .docx's full_text plus comments, tracked_changes and paragraphs — every paragraph's
+    text and table position (other files: success false).
     updateFile content is visible to a
     readFile later in the same run, and the old body is kept as a version.
   * RESULT SIZE: the caller sees your return value through a tool result capped at
