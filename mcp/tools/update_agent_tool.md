@@ -60,6 +60,8 @@ UPDATABLE FIELDS:
   private memories
 - reference_document_ids: Array of LlmFile ids — replaces the agent's reference documents (policies injected
   into every turn). Each must be a file YOU may attach; an unknown id refuses the whole update
+- platform_conventions_enabled: Boolean (default true). Platform conventions keep agents working correctly in PortableMind. Turning them off is at your own risk: the agent may make more mistakes with mentions, links, tool failures and escalation.
+  Only a human admin of the agent's own workspace, or its steward, may change it (agents and API keys are refused).
 UNKNOWN KEYS ARE REFUSED (with the accepted list), never silently ignored.
 
 EXAMPLE:

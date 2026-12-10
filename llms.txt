@@ -74,6 +74,7 @@
 - [org_link_tool](https://raw.githubusercontent.com/portablemind-ai/docs/main/mcp/tools/org_link_tool.md): Place an agent in the organization structure: set its manager, its reports, or its escalation contact.
 - [org_lookup_tool](https://raw.githubusercontent.com/portablemind-ai/docs/main/mcp/tools/org_lookup_tool.md): Look up your place in the organization structure and find who to contact for help.
 - [outbound_call_tool](https://raw.githubusercontent.com/portablemind-ai/docs/main/mcp/tools/outbound_call_tool.md): Make an outbound phone call to a customer using an AI voice assistant.
+- [platform_conventions_tool](https://raw.githubusercontent.com/portablemind-ai/docs/main/mcp/tools/platform_conventions_tool.md): Read the PortableMind Platform Conventions: the platform-authored section every agent's system prompt carries (mentions, reporting back, tool failures, memor...
 - [read_llm_file_tool](https://raw.githubusercontent.com/portablemind-ai/docs/main/mcp/tools/read_llm_file_tool.md): Read the contents of an existing LlmFile by ID.
 - [reply_to_customer_tool](https://raw.githubusercontent.com/portablemind-ai/docs/main/mcp/tools/reply_to_customer_tool.md): Reply to the CUSTOMER on a support ticket.
 - [report_coding_session_usage_tool](https://raw.githubusercontent.com/portablemind-ai/docs/main/mcp/tools/report_coding_session_usage_tool.md): Report the token usage of a coding-agent CLI session you ran (Claude Code, Gemini, or Codex) so its cost is tracked under your user.

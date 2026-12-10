@@ -53,6 +53,8 @@ RULE: an agent can never be given more than you hold — unless you are a worksp
   saves ONLY its own private memories (nothing shared, nothing of other agents or people).
 - reference_document_ids: [LlmFile ids] — documents injected into every turn as policies to follow. Each must
   be a file YOU may attach (own, shared with you, or public in your workspace); an unknown id is refused.
+- platform_conventions_enabled: true (default). Platform conventions keep agents working correctly in PortableMind. Turning them off is at your own risk: the agent may make more mistakes with mentions, links, tool failures and escalation.
+  Only a human admin of this workspace, or its steward, may set it to false (agents and API keys are refused).
 UNKNOWN KEYS ARE REFUSED (with the accepted list), never silently ignored.
 
 CUSTOM TOOLS (llm_tools array): {name, description, input_schema (JSON string), call_block (JS code), active: true}
