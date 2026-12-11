@@ -48,7 +48,6 @@ after the TTL so nothing wedges forever.
 | `reason` | string | no | release only: optional reason, for the audit trail. |
 | `orchestration_execution_id` | integer | no | claim only: bind the lease to your orchestration run (enables liveness reclaim). |
 | `orchestration_stage_execution_id` | integer | no | claim only: bind the lease to your stage (enables liveness reclaim). |
-| `agent_session_id` | integer | no | claim only: bind the lease to your session (enables liveness reclaim). |
 
 ## Input schema
 
@@ -94,10 +93,6 @@ The JSON Schema served for `inputSchema`, verbatim.
     "orchestration_stage_execution_id": {
       "type": "integer",
       "description": "claim only: bind the lease to your stage (enables liveness reclaim)."
-    },
-    "agent_session_id": {
-      "type": "integer",
-      "description": "claim only: bind the lease to your session (enables liveness reclaim)."
     }
   },
   "required": [
