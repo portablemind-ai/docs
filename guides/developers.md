@@ -256,7 +256,7 @@ Write data into the page with `textContent`, never `innerHTML`, and handle a ref
 
 ### 4. Install and connect
 
-A workspace administrator installs the manifest in Administration → Apps → Custom apps; the review lists every tool and view with its size and SHA-256, and a manifest changed after the review is refused. People then connect their AI app to `https://www.dsiloed.com/api/v1/mcp/apps/<iid>`, an address that carries your app's tools only and whose sign-in works nowhere else. A view's address includes a fingerprint of its HTML, but AI apps keep the card they first drew: after an update, ask people to disconnect and reconnect the connector.
+A workspace administrator installs the manifest in Administration → Apps → Custom apps; the review lists every tool and view with its size and SHA-256, and a manifest changed after the review is refused. People then connect their AI app to `https://<your Portablemind's API host>/api/v1/mcp/apps/<iid>` — `<iid>` being the manifest's `app.iid` as installed — an address that carries your app's tools only and whose sign-in works nowhere else; **Copy connector address** on the app's row in Administration → Platform → Apps copies it with the right host for that Portablemind. A view's address includes a fingerprint of its HTML, but AI apps keep the card they first drew: after an update, ask people to disconnect and reconnect the connector.
 
 The complete version of this example is the [Desk demo](https://github.com/portablemind-ai/portablemind-desk-demo-app): three tools, one view with buttons and the open link, and a script that packs separate source files into the manifest.
 

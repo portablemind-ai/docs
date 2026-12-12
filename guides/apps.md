@@ -54,13 +54,17 @@ You use one in two places.
 
 **Inside Portablemind.** It has an entry in the app switcher and the Jump Bar like any app, and opens on its first view.
 
-**In an AI app.** Each person who wants the cards in Claude (or another AI app that draws MCP cards) adds a connector with the app's own address and signs in to Portablemind:
+**In an AI app.** Each person who wants the cards in Claude (or another AI app that draws MCP cards) adds a connector with the app's own address and signs in to Portablemind. Get the address from **Copy connector address** on the app's row in **Administration → Platform → Apps**: it copies the full address for the Portablemind you are signed in to, so a development and a production Portablemind cannot be mixed up. The address has this form:
 
 ```
-https://www.dsiloed.com/api/v1/mcp/apps/<the app's identifier>
+https://<your Portablemind's API host>/api/v1/mcp/apps/<the app's iid, as installed>
 ```
 
-The identifier is shown on the app's row in **Administration → Platform → Apps**. Then they just ask — the AI app calls the app's tools and draws its cards in the conversation. A card can carry an **Open in Portablemind** button that opens the same view here, with the same data. That link works only for the person it was made for, and for a day.
+- **The host is the API host**, not always the address in your browser's bar, and it differs between Portablemind environments (for example `www.dsiloed.com`). The address shown on the app's row already has the right one.
+- **The last part is the app's iid** — the `iid` under `app` in the manifest, exactly as shown on the app's row — not a tool's or a view's id.
+- **The address holds no secret.** Knowing it grants nothing: a connector on it still has to sign in, and then gets only what that person may see.
+
+Then they just ask — the AI app calls the app's tools and draws its cards in the conversation. A card can carry an **Open in Portablemind** button that opens the same view here, with the same data. That link works only for the person it was made for, and for a day.
 
 What makes this safe to hand to an AI app:
 

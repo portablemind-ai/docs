@@ -59,10 +59,10 @@ If you name a workspace you haven't been admitted to (or one that doesn't exist)
 
 ### Connecting to one app only
 
-An installed [app of cards](apps.md#apps-of-cards) has an address of its own:
+An installed [app of cards](apps.md#apps-of-cards) has an address of its own — copy it with **Copy connector address** on the app's row in **Administration → Platform → Apps**, which uses the API host of the Portablemind you are signed in to:
 
 ```
-https://www.dsiloed.com/api/v1/mcp/apps/<the app's identifier>
+https://<your Portablemind's API host>/api/v1/mcp/apps/<the app's iid, as installed>
 ```
 
 A connector on that address gets that app's tools and cards and nothing else — the `categories` filter does not apply — and the sign-in it receives works on that address only. It acts in your own workspace; guests and API keys are refused. Add it as a separate connector next to your main one.
