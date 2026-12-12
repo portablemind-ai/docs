@@ -147,7 +147,7 @@ A JSON document a workspace administrator pastes into Administration → Apps �
 
 The complete version of this example is the [Hello App](https://github.com/portablemind-ai/portablemind-hello-app): clone it, serve it, install its manifest.
 
-Icons come from a fixed set of Material icon names; labels are short plain text. The review an administrator sees before confirming is a dry run of the same validation, so a refused manifest tells you exactly which field and why.
+Icons come from a fixed set of Material icon names (see [App icons](#app-icons)); labels are short plain text. The review an administrator sees before confirming is a dry run of the same validation, so a refused manifest tells you exactly which field and why.
 
 ### 2. The bridge
 
@@ -259,6 +259,13 @@ Write data into the page with `textContent`, never `innerHTML`, and handle a ref
 A workspace administrator installs the manifest in Administration → Apps → Custom apps; the review lists every tool and view with its size and SHA-256, and a manifest changed after the review is refused. People then connect their AI app to `https://www.dsiloed.com/api/v1/mcp/apps/<iid>`, an address that carries your app's tools only and whose sign-in works nowhere else. A view's address includes a fingerprint of its HTML, but AI apps keep the card they first drew: after an update, ask people to disconnect and reconnect the connector.
 
 The complete version of this example is the [Desk demo](https://github.com/portablemind-ai/portablemind-desk-demo-app): three tools, one view with buttons and the open link, and a script that packs separate source files into the manifest.
+
+## App icons
+
+Every `icon` in a manifest, whether on `app` or on a `nav` entry, is `{ "set": "mui", "name": "<name>" }`, and the name must be one of the Material icons below. The list is read live from the same rule the install check uses, so what you see here is exactly what an install accepts. Any other name is refused at install, and the error names the icon it refused and lists these names.
+
+```app-icons
+```
 
 ## Interactive API reference
 
